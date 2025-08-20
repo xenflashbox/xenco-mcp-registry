@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.*
+.npmrc
+*.backup.*
+*.tar.gz
+*.tgz
+.mcp-example.json
+dist/
+build/
+*.log

@@ -1,0 +1,31 @@
+{
+  "name": "@xenflashbox/memory-mcp",
+  "version": "1.0.0",
+  "description": "memory-mcp - MCP server",
+  "main": "server.js",
+  "type": "module",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/",
+    "access": "public"
+  },
+  "scripts": {
+    "start": "node dist/index.js",
+    "build": "tsc",
+    "dev": "tsx src/index.ts",
+    "test": "npm run build && node dist/index.js",
+    "prepublishOnly": "npm run build",
+    "postinstall": "chmod +x dist/index.js || true"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.17.1",
+    "better-sqlite3": "^11.0.0",
+    "dotenv": "^16.4.5",
+    "uuid": "^10.0.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol"
+  ],
+  "author": "XencoLabs",
+  "license": "MIT"
+}
