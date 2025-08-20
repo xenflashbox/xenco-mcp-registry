@@ -1,0 +1,28 @@
+{
+  "name": "@xenflashbox/mcp-servers",
+  "version": "1.0.0",
+  "description": "XencoLabs MCP Servers - Model Context Protocol servers for AI assistants",
+  "private": false,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/xenflashbox/mcp-servers.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "ai",
+    "claude",
+    "llm",
+    "xencolabs"
+  ],
+  "author": "XencoLabs",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/xenflashbox/mcp-servers/issues"
+  },
+  "homepage": "https://github.com/xenflashbox/mcp-servers#readme",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com/",
+    "access": "public"
+  }
+}

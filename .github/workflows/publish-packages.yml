@@ -1,0 +1,102 @@
+name: Publish NPM Packages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'packages/**'
+  workflow_dispatch:
+    inputs:
+      package:
+        description: 'Package to publish (leave empty for all)'
+        required: false
+        type: string
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        package:
+          - memory-mcp
+          - wordpress-mcp
+          - orchestrator-hub-mcp
+          - seo-panel-mcp
+          - mautic-mcp
+          - supabase-admin-mcp
+          - grok-mcp
+          - simple-test-mcp
+          - wordpress-mcp-proxy
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@xenflashbox'
+      
+      - name: Check if package exists
+        id: check
+        working-directory: ./packages/${{ matrix.package }}
+        run: |
+          if [ -f "package.json" ]; then
+            echo "exists=true" >> $GITHUB_OUTPUT
+          else
+            echo "exists=false" >> $GITHUB_OUTPUT
+          fi
+        continue-on-error: true
+      
+      - name: Install dependencies
+        if: steps.check.outputs.exists == 'true'
+        working-directory: ./packages/${{ matrix.package }}
+        run: npm ci --ignore-scripts
+      
+      - name: Build package
+        if: steps.check.outputs.exists == 'true'
+        working-directory: ./packages/${{ matrix.package }}
+        run: npm run build --if-present
+      
+      - name: Publish to GitHub Packages
+        if: steps.check.outputs.exists == 'true'
+        working-directory: ./packages/${{ matrix.package }}
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  publish-single:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.package != ''
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@xenflashbox'
+      
+      - name: Install dependencies
+        working-directory: ./packages/${{ github.event.inputs.package }}
+        run: npm ci --ignore-scripts
+      
+      - name: Build package
+        working-directory: ./packages/${{ github.event.inputs.package }}
+        run: npm run build --if-present
+      
+      - name: Publish to GitHub Packages
+        working-directory: ./packages/${{ github.event.inputs.package }}
+        run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
